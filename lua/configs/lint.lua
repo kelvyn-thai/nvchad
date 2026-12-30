@@ -26,7 +26,8 @@ lint.linters.yamllint = {
     local lines = vim.split(output, "\n")
     
     for _, line in ipairs(lines) do
-      if line ~= "" then
+      local silenced = line:find("(line-length)", 1, true) or line:find("(document-start)", 1, true)
+      if line ~= "" and not silenced then
         -- yamllint parsable format: file:line:col: [error|warning] message (rule)
         -- Example: stdin:5:9: [warning] too few spaces before comment: expected 2 (comments)
         -- Try matching with brackets first
