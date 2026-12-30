@@ -19,7 +19,7 @@ local function web_formatters(bufnr)
     return { "biome" }
   end
 
-  return { "prettier", "prettierd" }
+  return { "prettier", "prettierd", stop_after_first = true }
 end
 
 local options = {
@@ -36,13 +36,20 @@ local options = {
     html = web_formatters,
     markdown = web_formatters,
     yaml = web_formatters,
+    sh = { "shfmt" },
+    bash = { "shfmt" },
+    -- "never": terraform-ls errors on every save when the terraform CLI is missing
+    terraform = { "terraform_fmt", lsp_format = "never" },
+    ["terraform-vars"] = { "terraform_fmt", lsp_format = "never" },
   },
 
   format_on_save = {
     -- These options will be passed to conform.format()
     timeout_ms = 2500,
-    lsp_fallback = true,
   },
+
+  -- here, not in format_on_save, so a filetype can override it
+  default_format_opts = { lsp_format = "fallback" },
 
   -- -- Prettier configuration - Updated to use prettier.config.js
   formatters = {

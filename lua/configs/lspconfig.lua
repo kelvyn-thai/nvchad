@@ -6,14 +6,17 @@ local servers = {
   "html",
   "cssls",
   "ts_ls",
-  "prettierd",
-  "prettier",
   "tailwindcss",
   "dockerls",
-  "docker-language-server",
-  "docker-compose-language-service",
-  "yaml-language-server",
+  "docker_language_server",
+  "docker_compose_language_service",
   "yamlls",
+  "helm_ls",
+  "gitlab_ci_ls",
+  "terraformls",
+  "tflint",
+  "bashls",
+  "jsonls",
   "eslint_d",
   "eslint",
   "biome",
@@ -54,7 +57,7 @@ vim.lsp.config("dockerls", {
   },
 })
 
-vim.lsp.config("docker-compose-language-service", {
+vim.lsp.config("docker_compose_language_service", {
   settings = {
     dockerCompose = {
       languageServer = {
@@ -66,6 +69,11 @@ vim.lsp.config("docker-compose-language-service", {
   },
 })
 
+-- lspconfig's on_attach calls vim.lsp.codelens.enable, which needs nvim 0.12
+if not vim.lsp.codelens.enable then
+  vim.lsp.config("terraformls", { on_attach = function() end })
+end
+
 -- YAML LSP configuration
 vim.lsp.config("yamlls", {
   cmd = { "yaml-language-server", "--stdio" },
@@ -74,6 +82,7 @@ vim.lsp.config("yamlls", {
     "yml",
     "yaml.docker-compose",
     "yaml.gitlab",
+    "yaml.helm-values",
   },
   root_dir = function(bufnr, on_dir)
     -- Find project root by walking up from the file's directory

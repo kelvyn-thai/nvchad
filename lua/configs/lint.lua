@@ -8,6 +8,7 @@ lint.linters_by_ft = {
   yml = { "yamllint" },
   javascript = {'eslint_d'},
   typescript = {'eslint_d'},
+  dockerfile = { "hadolint" },
 }
 
 -- Configure yamllint parser
